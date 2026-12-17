@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Danial Chaudhry · Software Portfolio</title>
+    <meta
+      name="description"
+      content="Danial Chaudhry’s software portfolio. Compare Pokémon battle plans, watch a Unity opponent adapt, or compare a video with its vertical edit."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="data/battles.js"></script>
+    <script defer src="scripts/artwork.js"></script>
+    <script defer src="data/arena.js"></script>
+    <script defer src="data/rounds.js"></script>
+    <script defer src="scripts/rounds.js"></script>
+    <script defer src="scripts/arena.js"></script>
+    <script defer src="scripts/demos.js"></script>
+    <script defer src="scripts/portfolio.js"></script>
+  </head>
+  <body>
+    <main id="stage" aria-label="Danial Chaudhry’s portfolio">
+      <div id="view">
+        <div id="tilt">
+          <div id="cube">
+            <section id="home" class="side" aria-label="Home">
+              <div class="surface">
+                <div class="intro">
+                  <h1 tabindex="-1">Danial Chaudhry</h1>
+                  <p>
+                    I build tools I’d use myself. Sometimes I just want to see if I can teach an AI
+                    to play tag.
+                  </p>
+                </div>
+                <nav aria-label="Explore the cube">
+                  <button class="edge north" data-go="platinum">PokePlanner</button>
+                  <button class="edge west" data-go="arena">Adaptive Pursuit Arena</button>
+                  <button class="edge east" data-go="clips">AI Clip Editor</button>
+                  <button class="edge south" data-go="about">About &amp; Contact</button>
+                </nav>
+              </div>
+            </section>
+            <section id="platinum" class="side project" inert>
+              <div class="surface">
+                <h2 tabindex="-1">PokePlanner</h2>
+                <div class="summary">
+                  <p>
+                    In a Nuzlocke, a fainted Pokémon is gone for good. I built PokePlanner to test a
+                    plan before risking my team.
+                  </p>
+                  <small>Python · FastAPI · React · SQLAlchemy</small>
+                </div>
+              </div>
+            </section>
+            <section id="arena" class="side project" inert>
+              <div class="surface">
+                <h2 tabindex="-1">Adaptive Pursuit Arena</h2>
+                <div class="summary">
+                  <p>
+                    I built a 3D game of tag where the AI learns which strategies work for chasing,
+                    escaping and racing for the orb.
+                  </p>
+                  <small>C# · Unity · Multi-armed bandits</small>
+                </div>
+              </div>
+            </section>
+            <section id="clips" class="side project" inert>
+              <div class="surface">
+                <h2 tabindex="-1">AI Clip Editor</h2>
+                <div class="summary">
+                  <p>
+                    I built a video editor to quickly make short clips. I cut two minutes of
+                    iShowSpeed footage to 25 seconds.
+                  </p>
+                  <small>Python · FFmpeg · faster-whisper</small>
+                </div>
+              </div>
+            </section>
+            <section id="about" class="side" inert>
+              <div class="surface">
+                <h2 tabindex="-1">About &amp; Contact</h2>
+                <div class="portrait">
+                  <img src="assets/danial.png" alt="Danial Chaudhry" />
+                </div>
+                <div class="bio">
+                  <p>
+                    I study computer science and engineering at Ohio State and graduate in May 2027.
+                  </p>
+                  <p>
+                    I’m looking for a software engineering role. Take a look at my résumé or get in
+                    touch.
+                  </p>
+                  <a href="mailto:dachaudhry22@gmail.com">Email me</a>
+                </div>
+              </div>
+            </section>
+            <div class="side rear" inert></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <section id="demo" hidden aria-labelledby="detail-title">
+      <article id="projects">
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <p id="description"></p>
+        <nav id="arena-views" hidden aria-label="Arena showcase">
+          <a href="#arena/showcase">Gameplay</a>
+          <a href="#arena/rounds">Strategy lab</a>
+        </nav>
+        <section id="round-history" aria-label="25 rounds of strategy choices" hidden>
+          <nav id="round-numbers" aria-label="Select a round"></nav>
+          <div class="choice-key">
+            <span>Baseline</span>
+            <span>Best known</span>
+            <span>Exploration</span>
+          </div>
+          <div class="round-card">
+            <div id="round-phases" role="group" aria-label="Compare AI strategies">
+              <button aria-pressed="true">Orb race</button>
+              <button aria-pressed="false">Chaser</button>
+            </div>
+            <div aria-live="polite">
+              <p id="round-reason"></p>
+              <h3 id="round-heading"></h3>
+              <p id="round-story"></p>
+              <div class="round-record">
+                <p id="round-label"></p>
+                <div id="round-scores"></div>
+                <div class="round-key">
+                  <span>AI win</span>
+                  <span>AI loss</span>
+                </div>
+              </div>
+              <p id="round-outcome"></p>
+              <p id="round-role"></p>
+            </div>
+          </div>
+          <details id="round-method">
+            <summary>How does the AI choose a strategy?</summary>
+            <p>
+              The AI tracks wins separately for the orb race, chasing and escaping. Each block
+              shows a past result, oldest first. A win counts for both strategies used in the round.
+            </p>
+            <p>
+              The AI tries each strategy once per role. It then has an 80% chance of choosing
+              the highest win rate and a 20% chance of picking at random. It breaks ties at random.
+            </p>
+          </details>
+        </section>
+        <section id="pokeplanner" hidden>
+          <div class="meta">5v5 Medium · 64 trials per opening</div>
+          <div id="openings" aria-label="Opening decision">
+            <button type="button">Aipom uses Brick Break</button>
+            <button type="button">Switch to Golbat</button>
+          </div>
+          <div class="measures">
+            <div>
+              Wins
+              <strong id="wins"></strong>
+            </div>
+            <div>
+              Deathless wins
+              <strong id="safe"></strong>
+            </div>
+            <div>
+              Avg. losses
+              <strong id="losses"></strong>
+            </div>
+          </div>
+          <div id="outcomes" aria-hidden="true"></div>
+          <p class="legend">
+            <span>Deathless win</span>
+            <span>Win with losses</span>
+            <span>Team wiped</span>
+          </p>
+          <div class="replay">
+            <div class="replayTop">
+              <label>
+                Trial
+                <select id="trial"></select>
+              </label>
+              <strong id="turn"></strong>
+              <button id="previous">Previous turn</button>
+            </div>
+            <div id="moves" aria-live="polite"></div>
+          </div>
+          <p id="explain">
+            Brick Break takes about a third of Graveler’s HP on a normal hit. Switch to Golbat and
+            Earthquake deals no damage because Golbat is a Flying type.
+          </p>
+          <details class="psyduck-result" id="different-lead">
+            <summary>What if you start with a different Pokémon?</summary>
+            <p>
+              <strong>Psyduck came out on top.</strong>
+              When I compared all seven openings, leading with Psyduck won 61 of 64 battles. All
+              five Pokémon survived in 60 of them (93.8%).
+            </p>
+            <img
+              alt="PokePlanner compares openings and reports a 93.8% deathless win rate for Psyduck."
+              loading="lazy"
+              src="assets/psyduck.png"
+            />
+          </details>
+          <div class="footlinks">
+            <a href="https://danialchaudhry.github.io/pokeplanner/demos/">Open PokePlanner demos</a>
+            <button id="viewPlanner">View app screenshot</button>
+            <button id="methodLink" aria-expanded="false" aria-controls="method">
+              How it works
+            </button>
+          </div>
+          <p id="method" hidden></p>
+          <dialog id="capture" aria-label="PokePlanner matchup planner screenshot">
+            <form method="dialog"><button>Close</button></form>
+            <img
+              id="matchup"
+              src="assets/matchup.png"
+              alt="Aipom moves first. Brick Break deals 24–30 HP to Graveler, whose Earthquake deals 51–61 HP in return."
+            />
+          </dialog>
+        </section>
+
+        <section id="showcase" hidden aria-label="iShowSpeed and the robot, before and after">
+          <div class="source-column">
+            <figure>
+              <figcaption>
+                Original
+                <span>16:9 · 1:59</span>
+              </figcaption>
+              <video
+                id="original"
+                aria-label="Original iShowSpeed footage"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/clips/original.jpg"
+                data-src="assets/clips/original.mp4"
+              ></video>
+            </figure>
+            <div class="scenes">
+              <h3>Compare the same moment</h3>
+              <div class="scene-buttons">
+                <button data-scene="intro">Intro</button>
+                <button data-scene="pushups">Push-ups</button>
+                <button data-scene="flip">Backflip</button>
+              </div>
+              <p id="edit-note" aria-live="polite">
+                I moved the push-ups ahead of the backflip so the biggest stunt comes last. Pick a
+                moment to cue both videos.
+              </p>
+            </div>
+          </div>
+          <figure class="short">
+            <figcaption>
+              My edit
+              <span>9:16 · 0:25</span>
+            </figcaption>
+            <video
+              id="edit"
+              aria-label="Danial’s vertical edit"
+              controls
+              playsinline
+              preload="none"
+              poster="assets/clips/edit.jpg"
+              data-src="assets/clips/edit.mp4"
+            ></video>
+          </figure>
+        </section>
+        <section id="arena-showcase" hidden aria-label="Unity gameplay">
+          <figure class="arena-player">
+            <video
+              id="arena-video"
+              controls
+              playsinline
+              muted
+              preload="none"
+              aria-label="Arena gameplay"
+            ></video>
+            <figcaption>
+              <span>AI</span>
+              <span>Player</span>
+              <span>Orb / chaser</span>
+            </figcaption>
+          </figure>
+          <div class="arena-info">
+            <div aria-live="polite">
+              <div class="arena-title">
+                <h3 id="arena-title"></h3>
+                <span id="arena-duration"></span>
+              </div>
+              <p id="arena-note"></p>
+            </div>
+            <div class="moment-header">
+              <h4>Pause on a moment</h4>
+              <button id="arena-speed" aria-pressed="false" aria-label="Half speed">½ speed</button>
+            </div>
+            <div id="arena-marks" role="group" aria-label="Pause on a moment"></div>
+            <h4>Gameplay clips</h4>
+            <div id="arena-picks" role="group" aria-label="Gameplay clips"></div>
+          </div>
+          <details>
+            <summary>How does the AI learn?</summary>
+            <p>
+              I track how well each strategy works in three situations. An aggressive approach might
+              pay off in a race for the orb but work poorly when chasing or escaping. A round win
+              earns one point for each strategy the AI used. A loss earns zero.
+            </p>
+            <p>
+              After testing each strategy, the AI picks the one with the best win rate for that
+              situation 80% of the time. The other 20% of the time it experiments. This is called
+              epsilon-greedy selection.
+            </p>
+            <p>
+              The gold arrow in Adaptive policy points to the opening choice. Once someone grabs the
+              orb, the AI picks a new strategy for its role. Distance and open space then help it
+              decide when to sprint, dash or sidestep.
+            </p>
+          </details>
+        </section>
+        <div class="actions">
+          <button class="back" id="exit">
+            <span class="key">B</span>
+            Back
+          </button>
+          <button id="run">
+            <span class="key">A</span>
+            <span id="verb"></span>
+          </button>
+        </div>
+      </article>
+      <article id="profile" hidden>
+        <header>
+          <div class="portrait">
+            <img src="assets/danial.png" alt="" />
+          </div>
+          <div>
+            <h2 tabindex="-1" id="profile-title">Danial Chaudhry</h2>
+            <p>
+              Computer Science &amp; Engineering
+              <span class="school">Ohio State · May 2027</span>
+            </p>
+            <a href="mailto:dachaudhry22@gmail.com">dachaudhry22@gmail.com</a>
+          </div>
+        </header>
+        <div class="profile-columns">
+          <section id="resume" aria-labelledby="resume-title">
+            <div class="resume-bar">
+              <h3 id="resume-title">
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    fill-rule="evenodd"
+                    d="M3 0h10v2h2v2h2v2h1v14H3zM5 2v16h11V8h-5V2zm2 8h7v2H7zm0 4h5v2H7z"
+                  />
+                </svg>
+                Résumé
+              </h3>
+              <div id="resume-links">
+                <a
+                  id="resume-view"
+                  href="assets/Danial-Chaudhry-Resume.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Open PDF
+                </a>
+                <a
+                  id="resume-download"
+                  href="assets/Danial-Chaudhry-Resume.pdf"
+                  download="Danial-Chaudhry-Resume.pdf"
+                >
+                  Download PDF
+                </a>
+              </div>
+            </div>
+            <button id="resume-preview" aria-label="Enlarge résumé" aria-haspopup="dialog">
+              <img
+                src="assets/resume-preview.png"
+                loading="lazy"
+                width="1530"
+                height="1980"
+                alt="Danial Chaudhry’s résumé"
+              />
+              <span>Enlarge</span>
+            </button>
+            <dialog id="resume-zoom" aria-label="Enlarged résumé">
+              <form method="dialog">
+                <strong>Résumé</strong>
+                <button autofocus>Close</button>
+              </form>
+              <div tabindex="0" aria-label="Scroll résumé" role="region">
+                <img
+                  src="assets/resume-preview.png"
+                  loading="lazy"
+                  width="1530"
+                  height="1980"
+                  alt="Danial Chaudhry’s résumé"
+                />
+              </div>
+            </dialog>
+          </section>
+          <div class="profile-story">
+            <section>
+              <h3>
+                <svg aria-hidden="true" viewBox="0 0 24 18" fill="currentColor">
+                  <path
+                    d="M6 3h3v3H6v3H3v1h3v3h3v3H6v-3H3v-3H0V9h3V6h3zm9 0h3v3h3v3h3v1h-3v3h-3v3h-3v-3h3v-3h3V9h-3V6h-3zM12 0h3v6h-2v6h-2v6H8v-6h2V6h2z"
+                  />
+                </svg>
+                Career
+              </h3>
+              <p>
+                I want to build games and creative tools. Two problems I’ve enjoyed working on are
+                teaching a game opponent to adapt and helping creators turn long videos into short
+                clips.
+              </p>
+              <p>
+                At Amen HomeCare, I built our website and wrote the policies and procedures that
+                helped us earn Ohio PASSPORT approval.
+              </p>
+            </section>
+            <section>
+              <h3>
+                <svg aria-hidden="true" viewBox="0 0 24 18" fill="currentColor">
+                  <path
+                    fill-rule="evenodd"
+                    d="M4 2h16v2h2v4h2v8h-5v-2h-2v-2H7v2H5v2H0V8h2V4h2zm1 3v2H3v2h2v2h2V9h2V7H7V5zm10 3v2h2V8zm3-3v2h2V5z"
+                  />
+                </svg>
+                Outside of work
+              </h3>
+              <p>
+                I love finding new ways to play my favorite games. I’ve made my own mods and set
+                challenges for myself by changing the rules.
+              </p>
+              <p>
+                I’m getting more into fitness and trying to make workouts feel like games. I also
+                love watching anime and spending time with friends and family.
+              </p>
+              <p>I volunteer at my mosque, where I help with classes for younger kids.</p>
+            </section>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="back" id="profile-exit">
+            <span class="key">B</span>
+            Back
+          </button>
+        </div>
+      </article>
+    </section>
+  </body>
+</html>

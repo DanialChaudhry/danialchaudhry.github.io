@@ -1,0 +1,155 @@
+"use strict";
+
+// Each pair gives the policy and the reason for choosing it.
+const rounds = [
+  {
+    orb: ["Balanced", "Baseline"],
+    role: "Runner",
+    action: ["Conservative", "Baseline"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Baseline"],
+    role: "Runner",
+    action: ["Balanced", "Baseline"],
+    won: false,
+  },
+  {
+    orb: ["Conservative", "Baseline"],
+    role: "Runner",
+    action: ["Aggressive", "Baseline"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Exploration"],
+    role: "Chaser",
+    action: ["Conservative", "Baseline"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Baseline"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Conservative", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Aggressive", "Baseline"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Conservative", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Aggressive", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Aggressive", "Exploration"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Aggressive", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Aggressive", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Conservative", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Aggressive", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Balanced", "Exploration"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Exploration"],
+    role: "Chaser",
+    action: ["Aggressive", "Exploration"],
+    won: true,
+  },
+  {
+    orb: ["Balanced", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Runner",
+    action: ["Aggressive", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: true,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: false,
+  },
+  {
+    orb: ["Aggressive", "Best known"],
+    role: "Chaser",
+    action: ["Balanced", "Best known"],
+    won: false,
+  },
+];
